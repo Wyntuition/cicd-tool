@@ -1,0 +1,25 @@
+name: ForgeFlow Rules
+version: 1
+
+style:
+  prose:
+    headings: 'use ### and ## only'
+    codeblocks: 'only for code or commands'
+    bullets: 'dash-prefixed with bold heads'
+    links: 'use markdown links or wrap URLs in backticks'
+  code:
+    comments: 'no narration in code; high-verbosity identifiers'
+    formatting: 'match existing; preserve indentation style'
+
+workflow:
+  - prefer absolute paths in tool calls
+  - batch parallel reads/searches where possible
+  - after edits, check lints on edited files only
+  - avoid long-running background commands unless necessary
+  - use JSON/YAML schemas embedded from Go types when generating docs
+
+constraints:
+  - scripts are source of truth; no inline YAML commands
+  - pin toolchains via `forgeflow/tools.lock.json`
+  - read-only repo mount in containers; write only to `.forge/*`
+

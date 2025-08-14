@@ -1,0 +1,26 @@
+name: ForgeFlow Project Rules
+version: 1
+
+editor:
+  - preserve_indentation_style: true
+  - avoid_global_reformatting: true
+  - code_blocks_only_for_code: true
+  - use_absolute_paths_in_tools: true
+
+writing:
+  - headings: use '###' and '##' only
+  - bullets: dash-prefixed with bold heads
+  - code: no narration comments inside code
+  - links: use markdown links or wrap URLs in backticks
+
+workflow:
+  - batch parallel reads/searches
+  - after edits, lint only changed files
+  - for long-running commands, prefer background jobs
+  - never embed secrets in code or logs; mount as files
+
+constraints:
+  - scripts are the source of truth; pipeline orchestrates only
+  - require digest-pinned images unless explicitly overridden
+  - repo mounted read-only; writes confined to `.forge/*`
+
